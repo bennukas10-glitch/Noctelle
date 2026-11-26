@@ -4,13 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Noctelle — Digital Epistles & Ephemera</title>
-    <!-- Dark Academia Fonts: Playfair Display, Lora, and Cormorant Garamond -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Top Brand Header -->
     <header class="site-header">
         <div class="brand-title">
             <h1>Noctelle</h1>
@@ -19,7 +17,7 @@
     </header>
 
     <div class="main-layout">
-        <!-- LEFT SIDEBAR: Author Dossier / Profile Card -->
+        <!-- LEFT SIDEBAR: Author Dossier -->
         <aside class="sidebar">
             <div class="dossier-card">
                 <div class="wax-seal-badge">N</div>
@@ -27,7 +25,7 @@
                     <img id="profileAvatar" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop&q=80" alt="Author Portrait">
                 </div>
                 <h2 id="profileName">@corvus.scriptor</h2>
-                <p class="role-tag">Archivist of Midnight Thoughts</p>
+                <p id="profileRole" class="role-tag">Archivist of Midnight Thoughts</p>
                 
                 <div class="divider"><span>✦</span></div>
 
@@ -35,7 +33,7 @@
                     Collecting pressed botanicals, ink-stained margins, and letters never sent. Writing by candlelight until dawn breaks.
                 </p>
 
-                <div class="ephemera-tags">
+                <div id="profileTags" class="ephemera-tags">
                     <span>#darkacademia</span>
                     <span>#epistles</span>
                     <span>#nocturne</span>
@@ -46,39 +44,12 @@
             </div>
         </aside>
 
-        <!-- RIGHT FEED: Digital Letters & Journal Scrapbook -->
+        <!-- RIGHT FEED: Digital Letters -->
         <main class="letters-feed" id="lettersFeed">
-            <!-- Sample Letter 1 -->
-            <article class="parchment-letter">
-                <div class="letter-meta">
-                    <span class="recipient">To: <strong>@aurelia.v</strong></span>
-                    <span class="date">November XXVI, Midnight</span>
-                </div>
-
-                <div class="scrapbook-photo">
-                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=900&auto=format&fit=crop&q=80" alt="Vintage Books and Candlelight">
-                    <span class="photo-caption">Fig. I — Notes from the West Wing Library</span>
-                </div>
-
-                <div class="letter-content">
-                    <p class="salutation">My dearest friend,</p>
-                    <p>
-                        The rain has not ceased since dusk, tapping a steady rhythm against the leaded glass. I found the volume of poetry we spoke of tucked behind the third shelf—its pages brittle as autumn leaves, holding the faint scent of cedarwood and old ink.
-                    </p>
-                    <p>
-                        Keep this fragment safe until we meet again beneath the clocktower.
-                    </p>
-                    <p class="sign-off">Yours in ink & shadow,<br><em>@corvus.scriptor</em></p>
-                </div>
-
-                <div class="letter-footer">
-                    <div class="tags">
-                        <span>#librarynotes</span>
-                        <span>#autumnrain</span>
-                    </div>
-                    <div class="wax-stamp" title="Sealed">❦</div>
-                </div>
-            </article>
+            <div id="emptyState" class="empty-parchment">
+                <p class="empty-quote">“The inkwell is full, and the night awaits your words.”</p>
+                <p class="empty-sub">Click <strong>Compose a Letter</strong> on the left to seal your first epistle.</p>
+            </div>
         </main>
     </div>
 
@@ -100,29 +71,41 @@
                 <input type="file" id="imageUpload" accept="image/*">
 
                 <label>Photo Caption (Optional)</label>
-                <input type="text" id="captionInput" placeholder="e.g., Fig. II — Midnight coffee & fountain pen">
+                <input type="text" id="captionInput" placeholder="e.g., Fig. I — Midnight coffee & fountain pen">
 
                 <label>Your Letter</label>
                 <textarea id="bodyInput" rows="5" placeholder="Write what the night remembers..." required></textarea>
+
+                <label>Hashtags (Optional, separated by spaces)</label>
+                <input type="text" id="letterTagsInput" placeholder="e.g., #midnight #epistle #autumn">
 
                 <button type="submit" class="primary-btn">Wax Seal & Dispatch ✒</button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL 2: Edit Profile Dossier -->
+    <!-- MODAL 2: Edit Full Profile Dossier -->
     <div id="profileModal" class="modal">
         <div class="modal-paper">
             <span class="close-modal" id="closeProfile">×</span>
             <h2>Update Author Dossier</h2>
             <form id="profileForm">
+                <label>Portrait Photograph (Optional)</label>
+                <input type="file" id="editAvatarInput" accept="image/*">
+
                 <label>Pen Name / Handle</label>
-                <input type="text" id="editNameInput" value="@corvus.scriptor" required>
+                <input type="text" id="editNameInput" required>
+
+                <label>Title / Epithet</label>
+                <input type="text" id="editRoleInput" placeholder="e.g., Archivist of Midnight Thoughts" required>
 
                 <label>Short Biography</label>
-                <textarea id="editBioInput" rows="4" required>Collecting pressed botanicals, ink-stained margins, and letters never sent. Writing by candlelight until dawn breaks.</textarea>
+                <textarea id="editBioInput" rows="3" required></textarea>
 
-                <button type="submit" class="primary-btn">Save Changes</button>
+                <label>Profile Hashtags (Separated by spaces)</label>
+                <input type="text" id="editTagsInput" placeholder="e.g., #darkacademia #epistles #nocturne">
+
+                <button type="submit" class="primary-btn">Save Dossier</button>
             </form>
         </div>
     </div>

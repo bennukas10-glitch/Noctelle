@@ -1,13 +1,13 @@
 :root {
-    --midnight-navy: #111827;      /* Deep nocturnal navy background */
-    --card-navy: #182236;          /* Sidebar dark navy surface */
-    --mahogany-brown: #3e2723;     /* Dark leather/wood accents */
-    --warm-brown: #5c4033;         /* Subtle borders & ink */
-    --parchment-cream: #f4efe6;    /* Aged paper cream */
-    --aged-cream: #e8dfd1;         /* Darker cream for photo frames */
-    --antique-gold: #c5a880;       /* Muted gold typography accents */
-    --wax-crimson: #6e2626;        /* Deep burgundy wax seal */
-    --ink-text: #2b211a;           /* Dark sepia ink */
+    --midnight-navy: #111827;
+    --card-navy: #182236;
+    --mahogany-brown: #3e2723;
+    --warm-brown: #5c4033;
+    --parchment-cream: #f4efe6;
+    --aged-cream: #e8dfd1;
+    --antique-gold: #c5a880;
+    --wax-crimson: #6e2626;
+    --ink-text: #2b211a;
 }
 
 * {
@@ -25,7 +25,6 @@ body {
     padding-bottom: 60px;
 }
 
-/* HEADER */
 .site-header {
     text-align: center;
     padding: 45px 20px 35px;
@@ -55,7 +54,6 @@ body {
     color: #a39a8e;
 }
 
-/* MAIN LAYOUT */
 .main-layout {
     max-width: 1020px;
     margin: 0 auto;
@@ -65,7 +63,7 @@ body {
     align-items: flex-start;
 }
 
-/* LEFT SIDEBAR (DOSSIER) */
+/* LEFT SIDEBAR */
 .sidebar {
     width: 300px;
     flex-shrink: 0;
@@ -124,8 +122,8 @@ body {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     color: var(--antique-gold);
-    font-size: 0.95rem;
-    margin-top: 2px;
+    font-size: 0.98rem;
+    margin-top: 3px;
 }
 
 .divider {
@@ -182,7 +180,7 @@ body {
     border: none;
     margin-top: 10px;
     font-family: 'Lora', serif;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     text-decoration: underline;
     cursor: pointer;
 }
@@ -191,12 +189,33 @@ body {
     color: var(--parchment-cream);
 }
 
-/* RIGHT FEED: PARCHMENT LETTERS */
+/* RIGHT FEED */
 .letters-feed {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
     gap: 35px;
+}
+
+.empty-parchment {
+    border: 1px dashed rgba(197, 168, 128, 0.35);
+    background-color: rgba(24, 34, 54, 0.5);
+    padding: 60px 30px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.empty-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--antique-gold);
+    margin-bottom: 10px;
+}
+
+.empty-sub {
+    font-size: 0.9rem;
+    color: #a39a8e;
 }
 
 .parchment-letter {
@@ -212,6 +231,7 @@ body {
 .letter-meta {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     border-bottom: 1px dashed #bfa98e;
     padding-bottom: 12px;
     margin-bottom: 22px;
@@ -219,7 +239,30 @@ body {
     color: var(--warm-brown);
 }
 
-/* SCRAPBOOK PHOTO FRAME */
+.meta-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.delete-letter-btn {
+    background: transparent;
+    border: 1px solid #bfa98e;
+    color: #7a6452;
+    font-family: 'Lora', serif;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: 0.2s;
+}
+
+.delete-letter-btn:hover {
+    background-color: var(--wax-crimson);
+    color: var(--parchment-cream);
+    border-color: var(--wax-crimson);
+}
+
 .scrapbook-photo {
     background-color: var(--aged-cream);
     padding: 12px 12px 16px;
@@ -300,12 +343,13 @@ body {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(10, 15, 26, 0.8);
+    background-color: rgba(10, 15, 26, 0.82);
     backdrop-filter: blur(4px);
     z-index: 999;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    overflow-y: auto;
 }
 
 .modal-paper {
@@ -313,11 +357,13 @@ body {
     color: var(--ink-text);
     width: 100%;
     max-width: 500px;
-    padding: 32px;
+    padding: 28px 32px;
     border: 2px solid var(--warm-brown);
     border-radius: 4px;
     position: relative;
     box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    max-height: 92vh;
+    overflow-y: auto;
 }
 
 .modal-paper h2 {
@@ -329,7 +375,7 @@ body {
 .modal-subtitle {
     font-size: 0.85rem;
     color: #6b5647;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .modal-paper label {
@@ -344,12 +390,12 @@ body {
 .modal-paper input[type="file"],
 .modal-paper textarea {
     width: 100%;
-    padding: 9px 10px;
-    margin-bottom: 14px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
     background-color: #fbf8f3;
     border: 1px solid #c7b69e;
     font-family: 'Lora', serif;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     color: var(--ink-text);
 }
 
@@ -362,7 +408,6 @@ body {
     color: var(--warm-brown);
 }
 
-/* RESPONSIVE */
 @media (max-width: 780px) {
     .main-layout {
         flex-direction: column;
