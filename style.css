@@ -1,0 +1,374 @@
+:root {
+    --midnight-navy: #111827;      /* Deep nocturnal navy background */
+    --card-navy: #182236;          /* Sidebar dark navy surface */
+    --mahogany-brown: #3e2723;     /* Dark leather/wood accents */
+    --warm-brown: #5c4033;         /* Subtle borders & ink */
+    --parchment-cream: #f4efe6;    /* Aged paper cream */
+    --aged-cream: #e8dfd1;         /* Darker cream for photo frames */
+    --antique-gold: #c5a880;       /* Muted gold typography accents */
+    --wax-crimson: #6e2626;        /* Deep burgundy wax seal */
+    --ink-text: #2b211a;           /* Dark sepia ink */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--midnight-navy);
+    background-image: radial-gradient(circle at top, #1b273d 0%, #0d131f 100%);
+    color: var(--parchment-cream);
+    font-family: 'Lora', serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+/* HEADER */
+.site-header {
+    text-align: center;
+    padding: 45px 20px 35px;
+    border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+    margin-bottom: 40px;
+}
+
+.brand-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    color: var(--parchment-cream);
+    font-weight: 700;
+}
+
+.slogan {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--antique-gold);
+    margin-top: 6px;
+}
+
+.slogan span {
+    font-style: normal;
+    font-size: 0.95rem;
+    color: #a39a8e;
+}
+
+/* MAIN LAYOUT */
+.main-layout {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* LEFT SIDEBAR (DOSSIER) */
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 30px;
+}
+
+.dossier-card {
+    background-color: var(--card-navy);
+    border: 1px solid var(--warm-brown);
+    outline: 1px solid rgba(197, 168, 128, 0.15);
+    outline-offset: -6px;
+    padding: 30px 24px;
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.wax-seal-badge {
+    position: absolute;
+    top: -14px;
+    right: 20px;
+    width: 34px;
+    height: 34px;
+    background-color: var(--wax-crimson);
+    color: var(--parchment-cream);
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #4a1616;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+}
+
+.avatar-wrapper img {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--warm-brown);
+    padding: 3px;
+    background: var(--parchment-cream);
+    margin-bottom: 14px;
+}
+
+.dossier-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--parchment-cream);
+}
+
+.role-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--antique-gold);
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+
+.divider {
+    margin: 16px 0;
+    color: var(--antique-gold);
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.bio-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #d6cfc2;
+    margin-bottom: 18px;
+}
+
+.ephemera-tags {
+    margin-bottom: 22px;
+}
+
+.ephemera-tags span {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--antique-gold);
+    border: 1px solid rgba(197, 168, 128, 0.3);
+    padding: 2px 8px;
+    margin: 3px;
+    border-radius: 2px;
+}
+
+/* BUTTONS */
+.primary-btn {
+    width: 100%;
+    background-color: var(--mahogany-brown);
+    color: var(--parchment-cream);
+    border: 1px solid var(--antique-gold);
+    padding: 11px;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.5px;
+}
+
+.primary-btn:hover {
+    background-color: #52332d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.secondary-btn {
+    width: 100%;
+    background: transparent;
+    color: #a39a8e;
+    border: none;
+    margin-top: 10px;
+    font-family: 'Lora', serif;
+    font-size: 0.8rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    color: var(--parchment-cream);
+}
+
+/* RIGHT FEED: PARCHMENT LETTERS */
+.letters-feed {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.parchment-letter {
+    background-color: var(--parchment-cream);
+    color: var(--ink-text);
+    padding: 36px 40px;
+    border-radius: 3px;
+    border: 1px solid #cbbba0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    position: relative;
+}
+
+.letter-meta {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #bfa98e;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+    font-size: 0.88rem;
+    color: var(--warm-brown);
+}
+
+/* SCRAPBOOK PHOTO FRAME */
+.scrapbook-photo {
+    background-color: var(--aged-cream);
+    padding: 12px 12px 16px;
+    border: 1px solid #d1c3ae;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 10px rgba(43, 33, 26, 0.08);
+}
+
+.scrapbook-photo img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(12%) contrast(96%);
+}
+
+.photo-caption {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--warm-brown);
+    margin-top: 10px;
+    text-align: center;
+}
+
+.letter-content {
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+.letter-content p {
+    margin-bottom: 14px;
+}
+
+.salutation {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.sign-off {
+    margin-top: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+}
+
+.letter-footer {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid #dfd3c1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.letter-footer .tags span {
+    font-size: 0.8rem;
+    color: #7a6452;
+    margin-right: 10px;
+}
+
+.wax-stamp {
+    width: 32px;
+    height: 32px;
+    background-color: var(--wax-crimson);
+    color: var(--parchment-cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.5);
+}
+
+/* MODALS */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 15, 26, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-paper {
+    background-color: var(--parchment-cream);
+    color: var(--ink-text);
+    width: 100%;
+    max-width: 500px;
+    padding: 32px;
+    border: 2px solid var(--warm-brown);
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.modal-paper h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--mahogany-brown);
+    margin-bottom: 4px;
+}
+
+.modal-subtitle {
+    font-size: 0.85rem;
+    color: #6b5647;
+    margin-bottom: 18px;
+}
+
+.modal-paper label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--warm-brown);
+    margin-bottom: 4px;
+}
+
+.modal-paper input[type="text"],
+.modal-paper input[type="file"],
+.modal-paper textarea {
+    width: 100%;
+    padding: 9px 10px;
+    margin-bottom: 14px;
+    background-color: #fbf8f3;
+    border: 1px solid #c7b69e;
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    color: var(--ink-text);
+}
+
+.close-modal {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: var(--warm-brown);
+}
+
+/* RESPONSIVE */
+@media (max-width: 780px) {
+    .main-layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+}
