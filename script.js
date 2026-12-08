@@ -26,10 +26,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCp6uF7CzqZLHPV2OUYH505u16QIjH_LRo",
+    apiKey: "AIzaSyCp6uF7CzqZLHPV2OUYH5O5ul6QIjH_LRo",
     authDomain: "noctelle-8307a.firebaseapp.com",
     projectId: "noctelle-8307a",
-    storageBucket: "noctelle-8307a.appspot.com",
+    storageBucket: "noctelle-8307a.firebasestorage.app",
     messagingSenderId: "766587679023",
     appId: "1:766587679023:web:0e7eda9ce769c42a24b1da",
     measurementId: "G-5JKH6LZK3D"
