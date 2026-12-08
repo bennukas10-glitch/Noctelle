@@ -17,8 +17,20 @@
     </header>
 
     <div class="main-layout">
-        <!-- LEFT SIDEBAR: Author Dossier -->
+        <!-- LEFT SIDEBAR: Auth & Author Dossier -->
         <aside class="sidebar">
+            <div id="authBar" class="dossier-card" style="padding: 16px 20px; margin-bottom: 20px;">
+                <p id="authStatus" style="font-size: 0.85rem; color: var(--antique-gold); margin-bottom: 8px;">
+                    Not signed in
+                </p>
+                <button type="button" id="openAuthBtn" class="primary-btn" style="padding: 8px; font-size: 0.82rem;">
+                    Sign In / Register
+                </button>
+                <button type="button" id="logoutBtn" class="secondary-btn" style="display: none; margin-top: 6px;">
+                    Sign Out
+                </button>
+            </div>
+
             <div class="dossier-card">
                 <div class="wax-seal-badge">N</div>
                 <div class="avatar-wrapper">
@@ -44,13 +56,24 @@
             </div>
         </aside>
 
-        <!-- RIGHT FEED: Digital Letters -->
-        <main class="letters-feed" id="lettersFeed">
-            <div id="emptyState" class="empty-parchment">
-                <p class="empty-quote">“The inkwell is full, and the night awaits your words.”</p>
-                <p class="empty-sub">Click <strong>Compose a Letter</strong> on the left to seal your first epistle.</p>
+        <!-- RIGHT FEED: Tabs & Digital Letters -->
+        <div style="flex-grow: 1;">
+            <div id="inboxTabs" style="display: flex; gap: 12px; margin-bottom: 20px;">
+                <button type="button" id="tabInbox" class="primary-btn" style="width: auto; padding: 8px 18px;">
+                    Inbox
+                </button>
+                <button type="button" id="tabSent" class="secondary-btn" style="width: auto; margin-top: 0; padding: 8px 18px; text-decoration: none; border: 1px solid rgba(197,168,128,0.3);">
+                    Sent
+                </button>
             </div>
-        </main>
+
+            <main class="letters-feed" id="lettersFeed">
+                <div id="emptyState" class="empty-parchment">
+                    <p class="empty-quote">“The inkwell is full, and the night awaits your words.”</p>
+                    <p class="empty-sub">Sign in and click <strong>Compose a Letter</strong> to seal your first epistle.</p>
+                </div>
+            </main>
+        </div>
     </div>
 
     <!-- MODAL 1: Compose & Send a Digital Letter -->
@@ -110,6 +133,34 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- MODAL 3: Auth (Sign In / Register) -->
+    <div id="authModal" class="modal">
+        <div class="modal-paper">
+            <span class="close-modal" id="closeAuth">×</span>
+            <h2 id="authTitle">Sign In</h2>
+            <p class="modal-subtitle">Sign in to dispatch letters and view your inbox.</p>
+
+            <form id="authForm">
+                <div id="handleFieldGroup" style="display: none;">
+                    <label>Handle</label>
+                    <input type="text" id="authHandleInput" placeholder="e.g., @corvus.scriptor">
+                </div>
+
+                <label>Email</label>
+                <input type="text" id="authEmailInput" placeholder="name@example.com" required>
+
+                <label>Password (at least 6 characters)</label>
+                <input type="password" id="authPasswordInput" placeholder="••••••••" required style="width: 100%; padding: 8px 10px; margin-bottom: 12px; background-color: #fbf8f3; border: 1px solid #c7b69e; font-family: 'Lora', serif; font-size: 0.88rem; color: var(--ink-text);">
+
+                <button type="submit" id="authSubmitBtn" class="primary-btn">Sign In</button>
+            </form>
+
+            <button type="button" id="toggleAuthModeBtn" class="secondary-btn" style="margin-top: 14px;">
+                Need an account? Register
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>
