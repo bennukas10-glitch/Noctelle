@@ -18,12 +18,6 @@ import {
     query,
     where
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-import {
-    getStorage,
-    ref,
-    uploadBytes,
-    getDownloadURL
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCp6uF7CzqZLHPV2OUYH5O5ul6QIjH_LRo",
@@ -38,7 +32,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 
 // DOM Elements
 const composeModal = document.getElementById("composeModal");
@@ -143,7 +136,6 @@ async function loadLetters() {
         list.push({ id: docSnap.id, ...docSnap.data() });
     });
 
-    // Show newest letters first
     list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     lettersData = list;
     renderLetters();
@@ -223,13 +215,19 @@ function renderLetters() {
     });
 }
 
-// Upload Image to Firebase Storage
-async function uploadImage(file, folder) {
-    if (!file) return null;
-    const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-    const storageRef = ref(storage, `${folder}/${currentUser.uid}/${safeName}`);
-    await uploadBytes(storageRef, file);
-    return await getDownloadURL(storageRef);
+// Convert image file to Data URL (Base64) for Spark (free) tier
+function uploadImage(file) {
+    if (!file) return Promise.resolve(null);
+    return new Promise((resolve, reject) => {
+        if (file.size > 700 * 1024) {
+            reject(new Error("Please choose an image under 700 KB."));
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => resolve(event.target.result);
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.readAsDataURL(file);
+    });
 }
 
 // Tabs
@@ -332,28 +330,39 @@ document.getElementById("profileForm").addEventListener("submit", async function
     e.preventDefault();
     if (!currentUser) return;
 
-    const rawTags = document.getElementById("editTagsInput").value.trim();
-    const parsedTags = rawTags
-        ? rawTags.split(/[\s,]+/).filter(Boolean).map(t => t.startsWith("#") ? t : "#" + t)
-        : [];
+    const submitBtn = this.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving...";
 
-    const avatarFile = document.getElementById("editAvatarInput").files[0];
-    const uploadedAvatarUrl = avatarFile ? await uploadImage(avatarFile, "avatars") : null;
+    try {
+        const rawTags = document.getElementById("editTagsInput").value.trim();
+        const parsedTags = rawTags
+            ? rawTags.split(/[\s,]+/).filter(Boolean).map(t => t.startsWith("#") ? t : "#" + t)
+            : [];
 
-    const updated = {
-        avatar: uploadedAvatarUrl || profileData.avatar,
-        name: normalizeHandle(document.getElementById("editNameInput").value) || profileData.name,
-        role: document.getElementById("editRoleInput").value.trim(),
-        bio: document.getElementById("editBioInput").value.trim(),
-        tags: parsedTags
-    };
+        const avatarFile = document.getElementById("editAvatarInput").files[0];
+        const uploadedAvatarUrl = avatarFile ? await uploadImage(avatarFile) : null;
 
-    await setDoc(doc(db, "users", currentUser.uid), updated, { merge: true });
-    profileData = { ...profileData, ...updated };
-    renderProfile();
-    await loadLetters();
-    profileModal.style.display = "none";
-    document.getElementById("editAvatarInput").value = "";
+        const updated = {
+            avatar: uploadedAvatarUrl || profileData.avatar,
+            name: normalizeHandle(document.getElementById("editNameInput").value) || profileData.name,
+            role: document.getElementById("editRoleInput").value.trim(),
+            bio: document.getElementById("editBioInput").value.trim(),
+            tags: parsedTags
+        };
+
+        await setDoc(doc(db, "users", currentUser.uid), updated, { merge: true });
+        profileData = { ...profileData, ...updated };
+        renderProfile();
+        await loadLetters();
+        profileModal.style.display = "none";
+        document.getElementById("editAvatarInput").value = "";
+    } catch (err) {
+        alert("Failed to save dossier: " + err.message);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Save Dossier";
+    }
 });
 
 // Dispatch New Letter
@@ -384,7 +393,7 @@ document.getElementById("letterForm").addEventListener("submit", async function 
         });
 
         const imageFile = document.getElementById("imageUpload").files[0];
-        const imageUrl = imageFile ? await uploadImage(imageFile, "letters") : null;
+        const imageUrl = imageFile ? await uploadImage(imageFile) : null;
 
         await addDoc(collection(db, "letters"), {
             sender: profileData.name,
