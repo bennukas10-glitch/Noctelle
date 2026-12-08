@@ -64,11 +64,10 @@ let isRegisterMode = false;
 let currentTab = "inbox"; // "inbox" | "sent"
 
 const defaultProfile = {
-    avatar: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop&q=80",
+    avatar: "https://i.pinimg.com/736x/b8/14/e0/b814e04d5553550fb42dc48a936e02fb.jpg",
     name: "@corvus.scriptor",
-    role: "Archivist of Midnight Thoughts",
-    bio: "Collecting pressed botanicals, ink-stained margins, and letters never sent. Writing by candlelight until dawn breaks.",
-    tags: ["#darkacademia", "#epistles", "#nocturne"]
+    role: "Nuntius",
+    bio: "Collecting pressed botanicals, ink-stained margins, and letters never sent. Writing by candlelight until dawn breaks."
 };
 
 let profileData = { ...defaultProfile };
@@ -87,11 +86,6 @@ function renderProfile() {
     document.getElementById("profileName").textContent = profileData.name;
     document.getElementById("profileRole").textContent = profileData.role;
     document.getElementById("profileBio").textContent = profileData.bio;
-
-    const tagsContainer = document.getElementById("profileTags");
-    tagsContainer.innerHTML = (profileData.tags || [])
-        .map(tag => `<span>${tag.startsWith("#") ? tag : "#" + tag}</span>`)
-        .join("");
 }
 
 // Load User Profile from Firestore
@@ -174,10 +168,6 @@ function renderLetters() {
             </div>
         ` : "";
 
-        const tagsHTML = (letter.tags && letter.tags.length > 0)
-            ? letter.tags.map(t => `<span>${t.startsWith("#") ? t : "#" + t}</span>`).join("")
-            : `<span>#noctelle</span>`;
-
         const canDelete = currentUser && letter.senderUid === currentUser.uid;
         const deleteBtnHTML = canDelete
             ? `<button class="delete-letter-btn" data-id="${letter.id}" title="Discard Letter">Discard</button>`
@@ -198,7 +188,7 @@ function renderLetters() {
                 <p class="sign-off">Yours in ink & shadow,<br><em>${letter.sender}</em></p>
             </div>
             <div class="letter-footer">
-                <div class="tags">${tagsHTML}</div>
+                <div class="tags"></div>
                 <div class="wax-stamp" title="Sealed">❦</div>
             </div>
         `;
@@ -269,7 +259,6 @@ editProfileBtn.onclick = () => {
     document.getElementById("editNameInput").value = profileData.name;
     document.getElementById("editRoleInput").value = profileData.role;
     document.getElementById("editBioInput").value = profileData.bio;
-    document.getElementById("editTagsInput").value = (profileData.tags || []).join(" ");
     profileModal.style.display = "flex";
 };
 closeProfile.onclick = () => profileModal.style.display = "none";
@@ -335,11 +324,6 @@ document.getElementById("profileForm").addEventListener("submit", async function
     submitBtn.textContent = "Saving...";
 
     try {
-        const rawTags = document.getElementById("editTagsInput").value.trim();
-        const parsedTags = rawTags
-            ? rawTags.split(/[\s,]+/).filter(Boolean).map(t => t.startsWith("#") ? t : "#" + t)
-            : [];
-
         const avatarFile = document.getElementById("editAvatarInput").files[0];
         const uploadedAvatarUrl = avatarFile ? await uploadImage(avatarFile) : null;
 
@@ -347,8 +331,7 @@ document.getElementById("profileForm").addEventListener("submit", async function
             avatar: uploadedAvatarUrl || profileData.avatar,
             name: normalizeHandle(document.getElementById("editNameInput").value) || profileData.name,
             role: document.getElementById("editRoleInput").value.trim(),
-            bio: document.getElementById("editBioInput").value.trim(),
-            tags: parsedTags
+            bio: document.getElementById("editBioInput").value.trim()
         };
 
         await setDoc(doc(db, "users", currentUser.uid), updated, { merge: true });
@@ -381,10 +364,6 @@ document.getElementById("letterForm").addEventListener("submit", async function 
         const salutation = document.getElementById("salutationInput").value.trim();
         const caption = document.getElementById("captionInput").value.trim();
         const bodyText = document.getElementById("bodyInput").value;
-        const rawLetterTags = document.getElementById("letterTagsInput").value.trim();
-        const parsedLetterTags = rawLetterTags
-            ? rawLetterTags.split(/[\s,]+/).filter(Boolean).map(t => t.startsWith("#") ? t : "#" + t)
-            : [];
 
         const today = new Date().toLocaleDateString("en-US", {
             month: "long",
@@ -406,8 +385,7 @@ document.getElementById("letterForm").addEventListener("submit", async function 
             bodyText,
             date: today,
             createdAt: Date.now(),
-            imageUrl,
-            tags: parsedLetterTags
+            imageUrl
         });
 
         document.getElementById("letterForm").reset();
