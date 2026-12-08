@@ -12,7 +12,7 @@
     <header class="site-header">
         <div class="brand-title">
             <h1>Noctelle</h1>
-            <p class="slogan">“Quae nox meminit, scribe.” — <span>Write what the night remembers.</span></p>
+            <p class="slogan">“Littera scripta manet” — <span>the written word remains.</span></p>
         </div>
     </header>
 
@@ -34,22 +34,16 @@
             <div class="dossier-card">
                 <div class="wax-seal-badge">N</div>
                 <div class="avatar-wrapper">
-                    <img id="profileAvatar" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop&q=80" alt="Author Portrait">
+                    <img id="profileAvatar" src="https://i.pinimg.com/736x/b8/14/e0/b814e04d5553550fb42dc48a936e02fb.jpg" alt="Author Portrait">
                 </div>
                 <h2 id="profileName">@corvus.scriptor</h2>
-                <p id="profileRole" class="role-tag">Archivist of Midnight Thoughts</p>
+                <p id="profileRole" class="role-tag">Nuntius</p>
                 
                 <div class="divider"><span>✦</span></div>
 
                 <p id="profileBio" class="bio-text">
                     Collecting pressed botanicals, ink-stained margins, and letters never sent. Writing by candlelight until dawn breaks.
                 </p>
-
-                <div id="profileTags" class="ephemera-tags">
-                    <span>#darkacademia</span>
-                    <span>#epistles</span>
-                    <span>#nocturne</span>
-                </div>
 
                 <button id="composeBtn" class="primary-btn">✒ Compose a Letter</button>
                 <button id="editProfileBtn" class="secondary-btn">Edit Dossier</button>
@@ -69,8 +63,8 @@
 
             <main class="letters-feed" id="lettersFeed">
                 <div id="emptyState" class="empty-parchment">
-                    <p class="empty-quote">“The inkwell is full, and the night awaits your words.”</p>
-                    <p class="empty-sub">Sign in and click <strong>Compose a Letter</strong> to seal your first epistle.</p>
+                    <p class="empty-quote">“Tempus loquendi, tempus tacendi.”</p>
+                    <p class="empty-sub">Click <strong>Sign In / Register</strong> in the top-left corner to read and send epistles.</p>
                 </div>
             </main>
         </div>
@@ -99,9 +93,6 @@
                 <label>Your Letter</label>
                 <textarea id="bodyInput" rows="5" placeholder="Write what the night remembers..." required></textarea>
 
-                <label>Hashtags (Optional, separated by spaces)</label>
-                <input type="text" id="letterTagsInput" placeholder="e.g., #midnight #epistle #autumn">
-
                 <button type="submit" class="primary-btn">Wax Seal & Dispatch ✒</button>
             </form>
         </div>
@@ -120,13 +111,10 @@
                 <input type="text" id="editNameInput" required>
 
                 <label>Title / Epithet</label>
-                <input type="text" id="editRoleInput" placeholder="e.g., Archivist of Midnight Thoughts" required>
+                <input type="text" id="editRoleInput" placeholder="e.g., Nuntius" required>
 
                 <label>Short Biography</label>
                 <textarea id="editBioInput" rows="3" required></textarea>
-
-                <label>Profile Hashtags (Separated by spaces)</label>
-                <input type="text" id="editTagsInput" placeholder="e.g., #darkacademia #epistles #nocturne">
 
                 <button type="submit" class="primary-btn">Save Dossier</button>
             </form>
