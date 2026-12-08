@@ -67,7 +67,7 @@ const defaultProfile = {
     avatar: "https://i.pinimg.com/736x/b8/14/e0/b814e04d5553550fb42dc48a936e02fb.jpg",
     name: "@corvus.scriptor",
     role: "Nuntius",
-    bio: "Collecting pressed botanicals, ink-stained margins, and letters never sent. Writing by candlelight until dawn breaks."
+    bio: "Tabula rasa."
 };
 
 let profileData = { ...defaultProfile };
